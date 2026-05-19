@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gocruze | Rent Your Perfect Car</title>
+    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav style="position: relative;">
+        <div class="nav-container">
+            <a href="#" class="logo">🚗 <span>Gocruze</span></a>
+            <div class="nav-links">
+                <a href="#" class="nav-home">Home</a>
+                <a href="#cars">Fleet</a>
+                <a href="#contact">Contact Us</a>
+            </div>
+            <div class="nav-actions">
+                <!-- User Profile (Hidden until signed in) -->
+                <div id="userProfile" class="user-profile" style="display: none;">
+                    <span class="user-greeting">Hi,</span>
+                    <span class="user-name" id="userName"></span>
+                </div>
+                <!-- Sign In Button (Shown when not signed in) -->
+                <button class="btn-primary" id="signInNavBtn">Sign In</button>
+            </div>
+        </div>
+        <!-- Top-right logout button (visible only when signed in) -->
+        <button id="logoutBtn" class="btn-logout" style="position:absolute; right:16px; top:12px; display:none;">Logout</button>
+    </nav>
+
+    <!-- Introduction Section (Homepage) -->
+    <section id="introSection" class="intro-section">
+        <div class="intro-content">
+            <div class="about-company">
+                <h3>About the Car</h3>
+                <p>Gocruze delivers excellent service, highly rated by thousands of customers. We offer:</p>
+                <div class="features-list">
+                    <div class="feature-item">24/7 customer support</div>
+                    <div class="feature-item">Wide vehicle selection across cities</div>
+                    <div class="feature-item">Transparent pricing and easy cancellations</div>
+                    <div class="feature-item">Average rating: 4.8/5 from verified users</div>
+                </div>
+            </div>
+            <div class="intro-actions">
+                <button id="learnMoreBtn" class="btn-back">Learn More</button>
+                <button id="getStartedBtn" class="btn-primary">Get Started</button>
+            </div>
+        </div>
+    </section>
+    <!-- Sign In Section (Email + Password only) -->
+    <section id="signInSection" class="auth-section">
+        <div class="auth-wrapper">
+            <div class="auth-form-container">
+                <div class="auth-header">
+                    <h2>Welcome Back</h2>
+                    <p>Sign in to your Gocruze account</p>
+                </div>
+                
+                <form id="signInForm" class="auth-form">
+                    <div class="form-group">
+                        <input type="email" id="signinEmail" placeholder="Email" required>
+                        <span class="form-icon">✉️</span>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="signinPassword" placeholder="Password" required>
+                        <span class="form-icon">🔒</span>
+                    </div>
+                    <button type="submit" class="btn-auth-submit">Sign In</button>
+                </form>
+                
+                <div class="auth-footer">
+                    <p>Don't have an account? <a href="#" id="toggleCreateAccount" class="auth-toggle-link">Create One</a></p>
+                </div>
+            </div>
+            
+            <div class="auth-illustration">
+                <div class="illustration-box">
+                    <div class="illustration-circle"></div>
+                    <div class="illustration-text">
+                        <h3>About Gocruze</h3>
+                        <p>Gocruze delivers excellent service, highly rated by thousands of customers.</p>
+                        <ul style="text-align:left; margin-top:12px;">
+                            <li>24/7 customer support</li>
+                            <li>Wide vehicle selection across cities</li>
+                            <li>Transparent pricing and easy cancellations</li>
+                            <li>Average rating: 4.8/5 from verified users</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Create Account Section (Hidden by default) -->
+    <section id="createAccountSection" class="auth-section" style="display: none;">
+        <div class="auth-wrapper">
+            <div class="auth-form-container">
+                <div class="auth-header">
+                    <h2>Get Started</h2>
+                    <p>Create your Gocruze account and start renting today</p>
+                </div>
+                
+                <form id="createAccountForm" class="auth-form">
+                    <div class="form-group">
+                        <input type="text" id="createName" placeholder="Username" required>
+                        <span class="form-icon">👤</span>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="createEmail" placeholder="Email" required>
+                        <span class="form-icon">✉️</span>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="createPassword" placeholder="Password" required>
+                        <span class="form-icon">🔒</span>
+                    </div>
+                    <div class="form-group">
+                        <input type="phone" id="createPhone" placeholder="Phone Number" required>
+                        <span class="form-icon">📱</span>
+                    </div>
+                    <button type="submit" class="btn-auth-submit">Create Account</button>
+                </form>
+                
+                <div class="auth-footer">
+                    <p>Already have an account? <a href="#" id="toggleSignIn" class="auth-toggle-link">Sign In</a></p>
+                </div>
+            </div>
+            
+            <div class="auth-illustration">
+                <div class="illustration-box">
+                    <div class="illustration-circle"></div>
+                    <div class="illustration-text">
+                        <h3>Easy Signup</h3>
+                        <p>Create your account in just a few simple steps</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hero & Booking Section (Hidden until sign in) -->
+    <header class="hero" id="heroSection" style="display: none;">
+        <div class="hero-content">
+            <h1>Find & Book Your Ideal Ride</h1>
+            <p class="subtitle">Simple, fast, and flexible car rentals for any journey.</p>
+            
+            <div class="booking-card">
+                <div class="input-group">
+                    <div class="input-box">
+                        <label><i class="fas fa-map-marker-alt"></i> Pick-up Location</label>
+                        <select id="pickupLocation" required onchange="toggleCustomLocation()">
+                            <option value="">Select a location</option>
+                            <option value="Mumbai">Mumbai</option>
+                            <option value="Delhi">Delhi</option>
+                            <option value="Bangalore">Bangalore</option>
+                            <option value="Hyderabad">Hyderabad</option>
+                            <option value="Chennai">Chennai</option>
+                            <option value="Pune">Pune</option>
+                            <option value="Kolkata">Kolkata</option>
+                            <option value="Jaipur">Jaipur</option>
+                            <option value="Ahmedabad">Ahmedabad</option>
+                            <option value="Lucknow">Lucknow</option>
+                            <option value="Others">Others (Type below)</option>
+                        </select>
+                        <input id="customLocation" type="text" placeholder="Enter your location" style="display: none; margin-top: 0.5rem;">
+                    </div>
+                    <div class="input-box">
+                        <label><i class="fas fa-calendar"></i> Pick-up Date</label>
+                        <input id="pickupDate" type="date" required>
+                    </div>
+                    <div class="input-box">
+                        <label><i class="fas fa-clock"></i> Pick-up Time</label>
+                        <div class="time-inputs">
+                            <select id="pickupHour" required>
+                                <option value="">Hour</option>
+                                <option value="00">00</option>
+                                <option value="01">01</option>
+                                <option value="02">02</option>
+                                <option value="03">03</option>
+                                <option value="04">04</option>
+                                <option value="05">05</option>
+                                <option value="06">06</option>
+                                <option value="07">07</option>
+                                <option value="08">08</option>
+                                <option value="09">09</option>
+                                <option value="10">10</option>
+                                <option value="11">11</option>
+                                <option value="12">12</option>
+                                <option value="13">13</option>
+                                <option value="14">14</option>
+                                <option value="15">15</option>
+                                <option value="16">16</option>
+                                <option value="17">17</option>
+                                <option value="18">18</option>
+                                <option value="19">19</option>
+                                <option value="20">20</option>
+                                <option value="21">21</option>
+                                <option value="22">22</option>
+                                <option value="23">23</option>
+                            </select>
+                            <span class="time-separator">:</span>
+                            <select id="pickupMinute" required>
+                                <option value="">Min</option>
+                                <option value="00">00</option>
+                                <option value="15">15</option>
+                                <option value="30">30</option>
+                                <option value="45">45</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="input-box">
+                        <label><i class="fas fa-calendar"></i> Return Date</label>
+                        <input id="returnDate" type="date" required>
+                    </div>
+                    <button class="btn-search"><i class="fas fa-search"></i> Search Cars</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Fleet Section -->
+    <section id="fleetSection" style="display: none; padding: 3rem 2rem; background-color: #f8fafc;">
+        <div class="section-container" style="max-width: 1200px; margin: 0 auto;">
+            <h2 style="text-align: center; margin-bottom: 1rem;">Our Fleet</h2>
+            <p style="text-align: center; color: #666; margin-bottom: 2rem;">Explore our wide range of vehicles for every occasion and budget.</p>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                <div style="background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                    <h3 style="color: #3b82f6; margin-bottom: 0.5rem;">Economy Cars</h3>
+                    <p>Perfect for budget-conscious travelers. Fuel-efficient and easy to park. Ideal for city commuting.</p>
+                </div>
+                <div style="background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                    <h3 style="color: #3b82f6; margin-bottom: 0.5rem;">SUVs & Crossovers</h3>
+                    <p>Spacious and comfortable for family trips and adventure seekers. Great for all terrain travel.</p>
+                </div>
+                <div style="background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                    <h3 style="color: #3b82f6; margin-bottom: 0.5rem;">Premium Vehicles</h3>
+                    <p>Experience luxury and comfort with our high-end vehicle collection. Perfect for special occasions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Car Listing Section -->
+    <section class="car-listings" id="cars" style="display: none;">
+        <h2>Available Cars Near You</h2>
+        <p class="section-subtitle">Browse our wide selection of vehicles.</p>
+        
+        <div class="cars-container" id="carsContainer">
+            <!-- Cars will be populated by JavaScript -->
+        </div>
+    </section>
+
+    <!-- Booking Form Section (Hidden until car is selected) -->
+    <section id="bookingSection" class="booking-section" style="display: none;">
+        <div class="booking-container">
+            <h2>Complete Your Booking</h2>
+            <form id="bookingForm" class="booking-form">
+                <!-- Selected Car Info -->
+                <div class="booking-header">
+                    <p>Selected Car: <span id="selectedCarName" style="font-weight: bold;"></span> - <span id="selectedCarPrice" style="font-weight: bold;"></span> INR/day</p>
+                </div>
+
+                <!-- Traveler Information -->
+                <fieldset>
+                    <legend>Traveler Information</legend>
+                    <div class="form-row">
+                        <div class="form-col">
+                            <label>Full Name *</label>
+                            <input type="text" id="bookingName" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="form-col">
+                            <label>Email *</label>
+                            <input type="email" id="bookingEmail" placeholder="Enter your email" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-col">
+                            <label>Phone Number *</label>
+                            <input type="tel" id="bookingPhone" placeholder="Enter your phone number" required>
+                        </div>
+                        <div class="form-col">
+                            <label>Emergency Contact Number *</label>
+                            <input type="tel" id="emergencyContact" placeholder="Enter emergency contact number" required>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- Trip Type Selection -->
+                <fieldset>
+                    <legend>Trip Type</legend>
+                    <div class="form-row">
+                        <label class="radio-label">
+                            <input type="radio" name="tripType" value="one-way" checked>
+                            One-Way Trip
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="tripType" value="round-trip">
+                            Round-Trip
+                        </label>
+                    </div>
+                </fieldset>
+
+                <!-- Pickup Location & Date/Time -->
+                <fieldset>
+                    <legend>Pickup Details</legend>
+                    <div class="form-row">
+                        <div class="form-col">
+                            <label>Pickup Location *</label>
+                            <input type="text" id="bookingPickupLocation" placeholder="Enter pickup location" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-col">
+                            <label>Pickup Date *</label>
+                            <input type="date" id="bookingPickupDate" required>
+                        </div>
+                        <div class="form-col">
+                            <label>Pickup Time *</label>
+                            <input type="time" id="bookingPickupTime" required>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- Drop Location & Date/Time (shown for round-trip) -->
+                <fieldset id="dropoffFieldset" style="display: none;">
+                    <legend>Dropoff Details</legend>
+                    <div class="form-row">
+                        <div class="form-col">
+                            <label>Dropoff Location *</label>
+                            <input type="text" id="bookingDropoffLocation" placeholder="Enter dropoff location">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-col">
+                            <label>Dropoff Date *</label>
+                            <input type="date" id="bookingDropoffDate">
+                        </div>
+                        <div class="form-col">
+                            <label>Dropoff Time *</label>
+                            <input type="time" id="bookingDropoffTime">
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- Additional Notes -->
+                <fieldset>
+                    <legend>Additional Information</legend>
+                    <div class="form-row">
+                        <div class="form-col">
+                            <label>Special Requests (Optional)</label>
+                            <textarea id="bookingNotes" placeholder="Any special requests or notes..." rows="3"></textarea>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- Buttons -->
+                <div class="booking-buttons">
+                    <button type="button" class="btn-back" id="cancelBooking">Cancel</button>
+                    <button type="submit" class="btn-primary">Review & Confirm Booking</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Booking Confirmation Section -->
+    <section id="confirmationSection" class="confirmation-section" style="display: none;">
+        <div class="confirmation-container">
+            <h2>Booking Summary</h2>
+            <div class="confirmation-details" id="confirmationDetails">
+                <!-- Details populated by JavaScript -->
+            </div>
+            <div class="confirmation-buttons">
+                <button type="button" class="btn-back" id="editBooking">Edit Booking</button>
+                <button type="button" class="btn-primary" id="finalizeBooking">Confirm & Complete Booking</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="howItWorks" class="how-it-works">
+        <div class="how-container">
+            <h2>How Gocruze Works</h2>
+            <p class="section-subtitle">Simple steps to book your perfect car rental</p>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3>Create an Account</h3>
+                    <p>Sign up or log in to your Gocruze account in seconds with just your email and password.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3>Search for Cars</h3>
+                    <p>Enter your location, pickup date, return date, and time to find available vehicles.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3>Select Your Car</h3>
+                    <p>Browse our wide selection and choose the perfect vehicle for your needs and budget.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <h3>Complete Booking</h3>
+                    <p>Fill in your details, emergency contact, and preferences to confirm your reservation.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">5</div>
+                    <h3>Confirm Details</h3>
+                    <p>Review your booking summary and confirm all details before finalizing your reservation.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">6</div>
+                    <h3>Pick Up & Enjoy</h3>
+                    <p>Collect your car at the scheduled time and location. Safe travels!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="contact-container">
+            <h2>Contact Us</h2>
+            <p class="contact-subtitle">Questions? We're here to help — reach out and we'll respond within 1 business day.</p>
+            <div class="contact-details">
+                <p><strong>Email:</strong> <a href="mailto:smr@gocruze.example">smr@gocruze.example</a></p>
+                <p><strong>Phone:</strong> +91 9019272789</p>
+                <p><strong>Address:</strong> 18,smr street, bengaluru, india</p>
+            </div>
+
+            <form id="contactForm" class="contact-form">
+                <input type="text" id="contactName" placeholder="Your name" required>
+                <input type="email" id="contactEmail" placeholder="Your email" required>
+                <textarea id="contactMessage" placeholder="Your message" rows="4" required></textarea>
+                <button type="submit" class="btn-primary">Send Message</button>
+            </form>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer>
+        <p>© <span id="currentYear"></span> Gocruze. A modern car rental experience.</p>
+        <p>For a full-stack project example, see open-source platforms like <strong>BookCars</strong>.</p>
+    </footer>
+
+    <script src="script.js?v=3"></script>
+</body>
+</html>

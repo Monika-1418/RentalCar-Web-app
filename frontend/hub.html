@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gocruze - Hub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .hub-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 60px;
+            max-width: 800px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .hub-header {
+            margin-bottom: 50px;
+        }
+
+        .hub-title {
+            font-size: 3rem;
+            color: #2d3748;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .hub-subtitle {
+            font-size: 1.1rem;
+            color: #718096;
+            margin-bottom: 30px;
+        }
+
+        .hub-links {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .hub-card {
+            padding: 40px;
+            border-radius: 15px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid #e2e8f0;
+        }
+
+        .hub-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+            border-color: #667eea;
+        }
+
+        .hub-card.app {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .hub-card.api {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .hub-card-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .hub-card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .hub-card-desc {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .hub-card-url {
+            font-size: 0.85rem;
+            opacity: 0.8;
+            word-break: break-all;
+            font-family: 'Courier New', monospace;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .hub-card-btn {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid white;
+        }
+
+        .hub-card-btn:hover {
+            background: white;
+            color: #667eea;
+        }
+
+        .hub-card.api .hub-card-btn:hover {
+            color: #f5576c;
+        }
+
+        .hub-footer {
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 2px solid #e2e8f0;
+            color: #718096;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 600px) {
+            .hub-container {
+                padding: 30px;
+            }
+
+            .hub-title {
+                font-size: 2rem;
+            }
+
+            .hub-links {
+                grid-template-columns: 1fr;
+            }
+
+            .hub-card {
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hub-container">
+        <div class="hub-header">
+            <h1 class="hub-title">🚗 Gocruze</h1>
+            <p class="hub-subtitle">Car Rental Application Hub</p>
+        </div>
+
+        <div class="hub-links">
+            <a href="http://localhost:8080" class="hub-card app">
+                <div class="hub-card-icon">
+                    <i class="fas fa-globe"></i>
+                </div>
+                <div class="hub-card-title">Frontend App</div>
+                <div class="hub-card-desc">Book your car rental</div>
+                <div class="hub-card-url">http://localhost:8080</div>
+                <span class="hub-card-btn">Open App</span>
+            </a>
+
+            <a href="http://localhost:5000/api/cars" class="hub-card api">
+                <div class="hub-card-icon">
+                    <i class="fas fa-server"></i>
+                </div>
+                <div class="hub-card-title">Backend API</div>
+                <div class="hub-card-desc">Available cars inventory</div>
+                <div class="hub-card-url">http://localhost:5000/api/cars</div>
+                <span class="hub-card-btn">View API</span>
+            </a>
+        </div>
+
+        <div class="hub-footer">
+            <p>✨ All services running and ready to use</p>
+        </div>
+    </div>
+</body>
+</html>
